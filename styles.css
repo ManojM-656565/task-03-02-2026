@@ -7,6 +7,7 @@
 .header{
     display: flex;
     justify-content: space-between;
+    background-color: rgba(0, 255, 255, 0.205);
 }
 .nav-bar{
     display: flex;
@@ -14,18 +15,29 @@
 }
 .nav-link{
     padding: 30px;
-    margin-top: 20px;
+    padding-top: 50px;
+    font-size: 20px;
 
 }
+.nav-link-1{
+    padding: 30px;
+    padding-top: 40px;
+    font-size: 20px;
+
+}
+
 .logo{
     margin: 40px;
     padding: 15px;
+    font-size: 30px;
+
     font-weight: 600;
 }
 .users{
     margin: 30px;
     display: grid;
     grid-template-columns: repeat(3,1fr);
+    gap: 12px;
 }
 .card{
     padding: 20px;
@@ -37,6 +49,10 @@
     grid-template-columns: 240px 1fr;
     border: 0.5px solid black;
 }
+.card a{
+    text-decoration: none;
+    font-size: 16px;
+}
 .avatar-name{
     padding: 10px;
     grid-area: name;
@@ -47,10 +63,15 @@
        margin-top: 30px;
     padding: 10px;
     grid-area: img;
+    /* border-radius: 400px; */
+    background-color: rgba(127, 255, 212, 0.561);
 
 }
+.card img{
+    border-radius: 500px;
+}
 .avatar-url{
-    margin-top: 30px;
+    /* margin-top: 30px; */
     grid-area: url;
     padding: 10px;
     overflow-wrap: break-word;
@@ -58,7 +79,13 @@
 }
 
 .search-input{
-    padding: 10px 50px;
+    padding: 10px 70px;
+    padding-left: 10px;
+}
+
+.footer{
+    margin-left: 600px;
+    padding: 40px;
 }
 
 @media (max-width: 768px) {
@@ -80,6 +107,8 @@
 
 .header{
     flex-direction: column;
+    align-items: center;
 }
+
 }
 

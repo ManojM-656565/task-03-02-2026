@@ -1,6 +1,5 @@
 const users = document.getElementById("users");
 const search = document.getElementById("search");
-console.log(search.value);
 
 // const res = await fetch("https://santhosh1203122.github.io/users_data/users.json");
 // const data = await res.json();
@@ -682,10 +681,17 @@ const data = [
 ];
 
 async function getAll() {
-  const url = " https://api.github.com/users";
+  const url = "https://santhosh1203122.github.io/users_data/users.json";
+  
   try {
-    const res = await fetch("https://jsonplaceholder.typicode.com/users");
+      const loading=document.createElement('div')
+      loading.innerHTML=`
+      <div>Loading...</div>
+      `
+      users.appendChild(loading);
+    const res = await fetch(url);
     const data = await res.json();
+    display(data);
     console.log(data);
   } catch (err) {
     console.error(err);
@@ -700,46 +706,55 @@ function display(data) {
             <div class="card">
             <div class="avatar-name">${e.login}</div>
             <div class="avatar-img"><img src="${e.avatar_url}" width="150" height="100"></div>
-            <div class="avatar-url">${e.url}</div>
+            <a class="avatar-url" href="${e.url}">View Profile</a>
             </div>
             `;
     users.appendChild(div);
-  });
+});
 }
 
-display(data);
 
 const handleSearch = debounce((event) => {
-  const query = event.target.value;
-
-  if (query === "") {
-    display(data);
-  } else {
-    const filteredUsers = searchUsers(data, query);
-    display(filteredUsers);
-  }
+    const query = event.target.value;
+    localStorage.setItem("previousValue",query)
+    
+    if (query === "") {
+        display(data);
+    } else {
+        const filteredUsers = searchUsers(data, query);
+        display(filteredUsers);
+    }
 }, 400);
 
 search.addEventListener("input", handleSearch);
 
 function searchUsers(data, query) {
-  const searchTerm = query.toLowerCase();
-
-  return data.filter((user) =>
-    user.login.toLowerCase().includes(searchTerm),
-  );
+    const searchTerm = query.toLowerCase();
+    
+    return data.filter((user) =>
+        user.login.toLowerCase().includes(searchTerm),
+);
 }
 
 function debounce(fn, delay) {
-  let timer;
-
-  return function (...args) {
-    clearTimeout(timer);
-    timer = setTimeout(() => {
-      fn(...args);
-    }, delay);
-  };
+    let timer;
+    
+    return function (...args) {
+        clearTimeout(timer);
+        timer = setTimeout(() => {
+            fn(...args);
+        }, delay);
+    };
 }
+
+function loadValue(){
+    const value=localStorage.getItem("previousValue");
+    search.value=value;
+}
+
+loadValue();
+// getAll();
+display(data);
 
 
 
@@ -747,19 +762,20 @@ function debounce(fn, delay) {
 
 // <script>
 // function getData() {
-//   console.log('Data Fetched')
-// }
-
-// function debounce(callback, delay) {
-//   let timer
-//   return function() {
-//     clearTimeout(timer)
-//     timer = setTimeout(() => {
-//       callback();
-//     }, delay)
-//   }
-// }
-
-// const betterFunction = debounce(getData, 1000)
-// </script>
-
+    //   console.log('Data Fetched')
+    // }
+    
+    // function debounce(callback, delay) {
+        //   let timer
+        //   return function() {
+            //     clearTimeout(timer)
+            //     timer = setTimeout(() => {
+                //       callback();
+                //     }, delay)
+                //   }
+                // }
+                
+                // const betterFunction = debounce(getData, 1000)
+                // </script>
+                
+                
