@@ -646,11 +646,22 @@ async function getAll() {
   }
 }
 
+//   "login": "mojombo",
+//     "id": 1,
+//     "node_id": "MDQ6VXNlcjE=",
+//     "avatar_url": "https://avatars.githubusercontent.com/u/1?v=4",
+//     "gravatar_id": "",
+//     "url": "https://api.github.com/users/mojombo",
+
 function display() {
   data.forEach((e, index) => {
     const div = document.createElement("div");
     div.innerHTML=`
-              <div>${e.login}</div>
+            <div class="card">
+            <div class="avatar-name">${e.login}</div>
+            <div class="avatar-img"><img src="${e.avatar_url}" width="150" height="100"></div>
+            <div class="avatar-url">${e.url}</div>
+            </div>
             `;
     users.appendChild(div);
   });

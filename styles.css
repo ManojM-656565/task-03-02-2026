@@ -1,20 +1,55 @@
 *{
-    font-family: 'Poppins' 'san-serif';
+    font-family: "Inter", sans-serif;
     padding: 0;
     margin: 0;
     box-sizing: border-box;
 }
+.header{
+    display: flex;
+    justify-content: space-between;
+}
 .nav-bar{
     display: flex;
     flex-direction: row;
-    justify-content: space-between;
 }
 .nav-link{
     padding: 30px;
 
 }
 .logo{
-    padding: 30px;
+    margin: 40px;
+    padding: 15px;
     font-weight: 600;
+}
+.users{
+    margin: 30px;
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+}
+.card{
+    padding: 20px;
+    display: grid;
+    grid-template-areas: 
+    "name img"
+    "url img"
+    ;
+}
+.avatar-name{
+    padding: 10px;
+    grid-area: name;
+    margin-top: 30px;
+    font-size: 20px;
+}
+.avatar-img{
+       margin-top: 30px;
+    padding: 10px;
+    grid-area: img;
+
+}
+.avatar-url{
+    margin-top: 30px;
+    grid-area: url;
+    padding: 10px;
+    font-size: 20px;
 }
 
