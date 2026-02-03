@@ -705,7 +705,7 @@ function display(data) {
     div.innerHTML = `
             <div class="card">
             <div class="avatar-name">${e.login}</div>
-            <div class="avatar-img"><img src="${e.avatar_url}" width="150" height="100"></div>
+            <div class="avatar-img"><img src="${e.avatar_url}" ></div>
             <a class="avatar-url" href="${e.url}">View Profile</a>
             </div>
             `;
